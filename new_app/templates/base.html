@@ -1,0 +1,182 @@
+{% load static %}
+
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}My Shop{% endblock %}</title>
+
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        /* BODY */
+        body {
+            background: linear-gradient(135deg, #14397d, #2a5298);
+            color: white;
+        }
+
+        /* NAVBAR (GLASS EFFECT) */
+        .navbar {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            padding: 15px 30px;
+
+            background: rgba(55, 14, 121, 0.1);
+            backdrop-filter: blur(10px);
+
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+
+            z-index: 1000;
+        }
+
+        /* LOGO */
+        .logo {
+            font-size: 26px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        /* NAV LINKS */
+        .nav-links a {
+            text-decoration: none;
+            color: #fff;
+            margin-left: 20px;
+            font-size: 15px;
+            position: relative;
+        }
+
+        /* UNDERLINE ANIMATION */
+        .nav-links a::after {
+            content: "";
+            position: absolute;
+            width: 0%;
+            height: 2px;
+            background: #00f2fe;
+            left: 0;
+            bottom: -5px;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* BUTTON STYLE */
+        .auth-btn {
+            padding: 8px 18px;
+            border-radius: 20px;
+            background: linear-gradient(45deg, #00f2fe, #4facfe);
+            color: #000 !important;
+            font-weight: bold;
+            margin-left: 10px;
+            transition: 0.3s;
+        }
+
+        .auth-btn:hover {
+            transform: scale(1.05);
+        }
+
+        /* HERO SECTION */
+
+
+        /* FOOTER */
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: #111;
+            color: white;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <nav class="navbar">
+
+        <div class="logo">Product Website</div>
+        
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <!-- SweetAlert2 CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+
+
+        <div class="nav-links">
+
+            <a href="{% url 'home' %}">Home</a>
+            <a href="{% url 'product_list' %}">Products</a>
+            <a href="{% url 'wishlist' %}">Wishlist</a>
+            <a href="{% url 'cart_view' %}"> Cart 🛒</a>
+            <a href="{% url 'my_orders' %}"> Orders </a>
+           
+
+            {% if user.is_authenticated %}
+            <a class="auth-btn logout-btn" href="{% url 'logout' %}">Logout</a>
+            {% else %}
+            <a class="auth-btn login-btn" href="{% url 'login' %}">Login</a>
+            <a class="auth-btn register-btn" href="{% url 'register' %}">Register</a>
+            {% endif %}
+
+        </div>
+
+
+    </nav>
+
+    <!-- HERO SECTION -->
+
+
+    <!-- HERO SECTION
+    <section class="hero">
+        <div class="hero-text">
+            <h1>Welcome to My Website</h1>
+            <p>Home › Explore Products</p>
+        </div>
+    </section> -->
+
+
+    <!-- PAGE CONTENT -->
+
+    <div class="content">
+        {% block content %}
+        {% endblock %}
+    </div>
+     <!-- SweetAlert2 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <!-- Custom JS -->
+    <script src="{% static 'js/script.js' %}"></script>
+
+
+
+    <!-- FOOTER -->
+
+    <footer>
+        <p>© 2026 MyShop | All Rights Reserved</p>
+    </footer>
+
+</body>
+
+</html>

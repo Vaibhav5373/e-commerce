@@ -1,0 +1,29 @@
+<!-- <!DOCTYPE html>
+<html>
+<head>
+<title>Dashboard</title>
+</head> -->
+{% extends 'admin_base.html' %}
+
+{% block content %}
+<body>
+
+<h1>Admin Dashboard</h1>
+
+<div style="display:flex; gap:20px;">
+
+    <div style="background:blue; color:white; padding:20px;">
+        <h2>{{ product_count }}</h2>
+        <p>Total Products</p>
+    </div>
+
+    <div style="background:green; color:white; padding:20px;">
+        <h2>{{ user_count }}</h2>
+        <p>Total Users</p>
+    </div>
+
+</div>
+
+</body>
+</html>
+{% endblock %}
